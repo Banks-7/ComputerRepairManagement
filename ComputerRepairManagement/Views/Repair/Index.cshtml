@@ -1,0 +1,48 @@
+﻿@model List<ComputerRepairManagement.Models.RepairTicket>
+
+@{
+    ViewData["Title"] = "Repair Tickets";
+}
+
+<h1>Repair Tickets</h1>
+
+<a asp-action="Add" class="btn btn-primary">
+    Add Repair Ticket
+</a>
+
+<br />
+<br />
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Customer Name</th>
+            <th>Device</th>
+            <th>Issue</th>
+            <th>Status</th>
+            <th>Repair Cost</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var ticket in Model)
+        {
+            <tr>
+                <td>@ticket.Id</td>
+                <td>@ticket.CustomerName</td>
+                <td>@ticket.Device</td>
+                <td>@ticket.Issue</td>
+                <td>@ticket.Status</td>
+                <td>@ticket.RepairCost.ToString("C")</td>
+                <td>
+                    <a asp-action="Details"
+                       asp-route-id="@ticket.Id">
+                        Details
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

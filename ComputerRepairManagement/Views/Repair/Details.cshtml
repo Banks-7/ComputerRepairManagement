@@ -1,0 +1,23 @@
+﻿@model ComputerRepairManagement.Models.RepairTicket
+
+@{
+    ViewData["Title"] = "Repair Ticket Details";
+}
+
+<h1>Repair Ticket Details</h1>
+
+<p><strong>Ticket ID:</strong> @Model.Id</p>
+
+<p><strong>Customer Name:</strong> @Model.CustomerName</p>
+
+<p><strong>Device:</strong> @Model.Device</p>
+
+<p><strong>Issue:</strong> @Model.Issue</p>
+
+<p><strong>Status:</strong> @Model.Status</p>
+
+<p><strong>Repair Cost:</strong> @Model.RepairCost.ToString("C")</p>
+
+<a asp-action="Index" class="btn btn-secondary">
+    Back to List
+</a>
