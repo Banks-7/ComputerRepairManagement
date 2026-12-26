@@ -29,6 +29,30 @@ namespace ComputerRepairManagement.Repositories
             });
         }
 
+        public void UpdateTicket(RepairTicket ticket)
+        {
+            RepairTicket? existingTicket = GetTicket(ticket.Id);
+
+            if (existingTicket != null)
+            {
+                existingTicket.CustomerName = ticket.CustomerName;
+                existingTicket.Device = ticket.Device;
+                existingTicket.Issue = ticket.Issue;
+                existingTicket.Status = ticket.Status;
+                existingTicket.RepairCost = ticket.RepairCost;
+            }
+        }
+
+        public void DeleteTicket(int id)
+        {
+            RepairTicket? ticket = GetTicket(id);
+
+            if (ticket != null)
+            {
+                tickets.Remove(ticket);
+            }
+        }
+
         public List<RepairTicket> GetAllTickets()
         {
             return tickets;

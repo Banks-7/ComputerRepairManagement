@@ -9,5 +9,9 @@ namespace ComputerRepairManagement.Interfaces
         RepairTicket? GetTicket(int id);
 
         void AddTicket(RepairTicket ticket);
+
+        void UpdateTicket(RepairTicket ticket);
+
+        void DeleteTicket(int id);
     }
 }

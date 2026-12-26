@@ -6,12 +6,27 @@
 
 <h1>Repair Tickets</h1>
 
-<a asp-action="Add" class="btn btn-primary">
-    Add Repair Ticket
-</a>
+<p>
+    <a asp-action="Add" class="btn btn-primary">
+        Add Repair Ticket
+    </a>
+</p>
 
-<br />
-<br />
+<form asp-action="Index" method="get" class="mb-3">
+
+    <input type="text" name="search"
+           value="@ViewBag.Search"
+           placeholder="Search repair tickets" />
+
+    <button type="submit" class="btn btn-primary">
+        Search
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Clear
+    </a>
+
+</form>
 
 <table class="table table-bordered table-striped">
     <thead>
@@ -36,11 +51,16 @@
                 <td>@ticket.Issue</td>
                 <td>@ticket.Status</td>
                 <td>@ticket.RepairCost.ToString("C")</td>
+
                 <td>
                     <a asp-action="Details"
-                       asp-route-id="@ticket.Id">
-                        Details
-                    </a>
+                       asp-route-id="@ticket.Id">Details</a> |
+
+                    <a asp-action="Edit"
+                       asp-route-id="@ticket.Id">Edit</a> |
+
+                    <a asp-action="Delete"
+                       asp-route-id="@ticket.Id">Delete</a>
                 </td>
             </tr>
         }

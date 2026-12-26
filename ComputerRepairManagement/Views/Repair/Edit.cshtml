@@ -1,0 +1,51 @@
+﻿@model ComputerRepairManagement.Models.RepairTicket
+
+@{
+    ViewData["Title"] = "Edit Repair Ticket";
+}
+
+<h1>Edit Repair Ticket</h1>
+
+<form asp-action="Edit" method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label>Customer Name</label>
+        <input asp-for="CustomerName" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Device</label>
+        <input asp-for="Device" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Issue</label>
+        <input asp-for="Issue" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Status</label>
+        <select asp-for="Status" class="form-select">
+            <option>Pending</option>
+            <option>In Progress</option>
+            <option>Completed</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Repair Cost</label>
+        <input asp-for="RepairCost" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Save Changes
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>
+<div asp-validation-summary="All" class="text-danger"></div>
